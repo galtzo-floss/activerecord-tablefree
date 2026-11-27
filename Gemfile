@@ -18,7 +18,7 @@ git_source(:gitlab) { |repo_name| "https://gitlab.com/#{repo_name}" }
 # Include dependencies from activerecord-tablefree.gemspec
 gemspec
 
-gem "kettle-family", "~> 1.3", ">= 1.3.45"
+gem "kettle-family", "~> 1.3", ">= 1.3.52"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
 gem "nomono", "~> 1.1", ">= 1.1.18", require: false # ruby >= 3.2.0
@@ -37,11 +37,6 @@ eval_gemfile "gemfiles/modular/templating.gemfile" if
   ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true").zero? ||
     ENV.fetch("STRUCTUREDMERGE_DEV", "false").casecmp("false") != 0 ||
     ENV.fetch("STRUCTUREDMERGE_CORE_DEV", "false").casecmp("false") != 0
-
-# kettle-jem:freeze
-# Default local test bundle — spec_helper requires sqlite3 (MRI) / the JDBC adapter (JRuby).
-eval_gemfile "gemfiles/modular/activerecord_support_modern.gemfile"
-# kettle-jem:unfreeze
 
 # Debugging
 eval_gemfile "gemfiles/modular/debug.gemfile"
