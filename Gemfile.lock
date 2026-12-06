@@ -196,6 +196,8 @@ GEM
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
+    kettle-drift (1.0.23)
+      version_gem (~> 1.1, >= 1.1.17)
     kettle-family (1.3.72)
       ast-crispr (>= 7.1.11, < 9)
       ast-crispr-ruby-prism (>= 7.1.10, < 9)
@@ -260,6 +262,10 @@ GEM
       simplecov-console (~> 0.9, >= 0.9.5)
       simplecov-rcov (~> 0.3, >= 0.3.7)
       simplecov_lcov_formatter (~> 0.9, >= 0.9.0)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-sponsors (2.0.3)
+      ast-crispr (>= 7.1.22, < 9)
+      ast-crispr-markdown-markly (>= 7.1.22, < 9)
       version_gem (~> 1.1, >= 1.1.17)
     kettle-test (2.0.33)
       appraisal2 (~> 3.0, >= 3.0.6)
@@ -518,6 +524,14 @@ GEM
     simplecov_lcov_formatter (0.9.0)
       simplecov (>= 0.18)
     sorbet-runtime (0.6.13743)
+    sqlite3 (2.10.2)
+      mini_portile2 (~> 2.8.0)
+    sqlite3 (2.10.2-aarch64-linux-gnu)
+    sqlite3 (2.10.2-aarch64-linux-musl)
+    sqlite3 (2.10.2-arm64-darwin)
+    sqlite3 (2.10.2-x86_64-darwin)
+    sqlite3 (2.10.2-x86_64-linux-gnu)
+    sqlite3 (2.10.2-x86_64-linux-musl)
     standard (1.57.0)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.0)
@@ -648,24 +662,29 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  activerecord-jdbcsqlite3-adapter (>= 1.3)
   activerecord-tablefree!
   addressable (>= 2.10.0, < 3)
   anonymous_loader (~> 0.1, >= 0.1.5)
   appraisal2 (~> 3.2, >= 3.2.8)
   appraisal2-rubocop (~> 1.0, >= 1.0.7)
   benchmark (~> 0.5, >= 0.5.0)
+  bigdecimal (>= 1)
   bundler (>= 1.17)
   bundler-audit (~> 0.9.3)
   cgi (~> 0.5)
   debug (>= 1.11.1)
   erb (~> 6.0, >= 6.0.7)
   gem_bench (~> 2.0, >= 2.0.6)
-  gitmoji-regex (~> 2.0, >= 2.0.17)
+  gitmoji-regex (~> 2.0, >= 2.0.18)
   irb (~> 1.17)
   kettle-changelog (~> 1.0, >= 1.0.27)
   kettle-dev (~> 3.1, >= 3.1.43)
+  kettle-drift (~> 1.0, >= 1.0.23)
   kettle-family (~> 1.3, >= 1.3.72)
+  kettle-jem (>= 7.1.28, < 9)
   kettle-soup-cover (~> 3.0, >= 3.0.20)
+  kettle-sponsors (~> 2.0, >= 2.0.3)
   kettle-test (~> 2.0, >= 2.0.33)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
@@ -686,18 +705,20 @@ DEPENDENCIES
   rubocop-packaging!
   rubocop-ruby2_2 (~> 3.0, >= 3.0.7)
   ruby-progressbar (~> 1.13)
+  sqlite3 (>= 2.1)
   standard (~> 1.57, >= 1.57.0)
-  stone_checksums (~> 1.0, >= 1.0.11)
+  stone_checksums (~> 1.0, >= 1.0.12)
   stringio (>= 3.2.0)
+  tree_sitter_language_pack (~> 1.16, >= 1.16.2)
   turbo_tests2 (~> 4.0, >= 4.0.3)
   webrick (~> 1.9)
-  yaml-converter (~> 0.2, >= 0.2.8)
+  yaml-converter (~> 0.2, >= 0.2.9)
   yard (~> 0.9, >= 0.9.46)
   yard-fence (~> 0.9, >= 0.9.12)
   yard-junk (~> 0.1, >= 0.1.0)
   yard-lint (~> 1.15, >= 1.15.0)
   yard-relative_markdown_links (~> 0.6)
-  yard-timekeeper (~> 0.2, >= 0.2.11)
+  yard-timekeeper (~> 0.2, >= 0.2.12)
   yard-yaml (~> 0.2, >= 0.2.6)
 
 CHECKSUMS
@@ -763,12 +784,14 @@ CHECKSUMS
   kettle-changelog (1.0.27) sha256=883f1861b990ba15c79144d08e9ba28cbf50cc325e6bee59e34456ab762f63e7
   kettle-deps-floor (0.1.7) sha256=8924272121c3cd66db58d3d36728278a7fd97bbb6aea2ab0be9a83d5544dfaae
   kettle-dev (3.1.43) sha256=cf7563b194a69eccbaeef7ff7683c31203d06c6186aca745a9325e012e86c6ce
+  kettle-drift (1.0.23) sha256=22c4a05cfa3b01ce305d7f0bd3df99340df44a083872f813ab9eda485022f253
   kettle-family (1.3.72) sha256=d7af8dea682f2c498676b98f991e38340f3685bff0e57231865ac97a40c48835
   kettle-gha-pins (0.3.24) sha256=0589c2509a859950c30e2f79dfa3f83483793efe8424969322a113fa8f9058ad
   kettle-jem (8.0.0) sha256=991027668560928e72a42d2c7fb8730dbbeeb122c95b54507acae90d483747b8
   kettle-ndjson (0.1.28) sha256=913c90482db22c00bf29e566decf8547a76b6328e858a30d2646281a549abcf0
   kettle-rb (0.1.25) sha256=a4c9a8846ed4716ab72050c834a6fd78209163cb9168ba5102b255f66fdad941
   kettle-soup-cover (3.0.20) sha256=9b3d5462244251fe6aa9a15ac5273f5b964808e0fc5c8378272e84ca169a4b9a
+  kettle-sponsors (2.0.3) sha256=0e3db7a0aa34bb8a5697f5ce6eda65994fd12ebc7536abcfce5a2bd2f4461a10
   kettle-test (2.0.33) sha256=02f5bf84378cbaf0d4c6eec5c62347202184b30032456224522618e2d2e482c1
   kettle-wash (0.1.18) sha256=1f303aef4648543e873f401f322913373a2bf643aa2f8287bc118531f6b91cb1
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
@@ -861,6 +884,13 @@ CHECKSUMS
   simplecov-rcov (0.3.7) sha256=372f50bf6df6b6350b7d0c840f2f8bdabe021861a43c26877b747c9ac96139fc
   simplecov_lcov_formatter (0.9.0) sha256=4c1839bb31dcf7a8f7a6474c94ed228aa03b994e9dd5e1965e58b4121b049bed
   sorbet-runtime (0.6.13743) sha256=71d849499d28d1b265ece5fa3b291ad899b0df1a6477746e9e25593e2b1998c8
+  sqlite3 (2.10.2) sha256=f1ea68cd3287f8a49f39a088ac9e4bd0ef4e7f394c3d4a60dd4c7e44b0566964
+  sqlite3 (2.10.2-aarch64-linux-gnu) sha256=e9aea2c2b3476fc875dd8a89313a9a2862818519c0186bfb5b56d6f57bb08d98
+  sqlite3 (2.10.2-aarch64-linux-musl) sha256=4986fc40cdf21342362b72a941df28e95cfe0e644f3ad2532d948b157c39dbee
+  sqlite3 (2.10.2-arm64-darwin) sha256=5b0d235ea037e6dcd1b8387a19d73be571917db9f93044d35741cf933a21a37d
+  sqlite3 (2.10.2-x86_64-darwin) sha256=fd2c67b49d313031af112e172c83ab321681a2b4996bf882eefac50be7bea08f
+  sqlite3 (2.10.2-x86_64-linux-gnu) sha256=ca92731ab464df9cae503fa1a439a549e2724f6953c8c05a7769b59366e38f15
+  sqlite3 (2.10.2-x86_64-linux-musl) sha256=b9f8fc62f3e0eb8966b41de251b492b4c8e9d1b23559beb6e150ad7f8d590941
   standard (1.57.0) sha256=4a65ea92421fbaf77fb54da91e16093cf79b335b8f62c35aaa3dd714c8592858
   standard-custom (1.0.2) sha256=424adc84179a074f1a2a309bb9cf7cd6bfdb2b6541f20c6bf9436c0ba22a652b
   standard-performance (1.9.0) sha256=49483d31be448292951d80e5e67cdcb576c2502103c7b40aec6f1b6e9c88e3f2

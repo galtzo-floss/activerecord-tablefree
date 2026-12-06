@@ -34,9 +34,12 @@ gem "nomono", "~> 1.1", ">= 1.1.23", require: false # ruby >= 3.2.0
 # (env-switched: STRUCTUREDMERGE_DEV=/path/to/structuredmerge/ruby/gems for local paths)
 
 eval_gemfile "gemfiles/modular/templating.gemfile" if
-  ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true").zero? ||
-    ENV.fetch("STRUCTUREDMERGE_DEV", "false").casecmp("false") != 0 ||
-    ENV.fetch("STRUCTUREDMERGE_CORE_DEV", "false").casecmp("false") != 0
+# Default local test bundle
+eval_gemfile "gemfiles/modular/activerecord_support_modern.gemfile"
+
+ENV.fetch("K_JEM_TEMPLATING", "false").casecmp("true").zero? ||
+  ENV.fetch("STRUCTUREDMERGE_DEV", "false").casecmp("false") != 0 ||
+  ENV.fetch("STRUCTUREDMERGE_CORE_DEV", "false").casecmp("false") != 0
 
 # Debugging
 eval_gemfile "gemfiles/modular/debug.gemfile"
