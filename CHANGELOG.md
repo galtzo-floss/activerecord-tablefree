@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [3.1.10] - 2026-12-05
+
+- TAG: [v3.1.10][3.1.10t]
+- COVERAGE: 100.00% -- 5/5 lines in 1 files
+- BRANCH COVERAGE: 0.00% -- 0/0 branches in 1 files
+- 41.33% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 49 project files since the last release:
   - code and tests (1)
   - configuration (1)
@@ -48,8 +65,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
   guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
@@ -59,8 +74,6 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 - kettle-jem-template-20261204-003 - Replaced safe navigation (`spec&.version`) in `gemfiles/modular/style_local.gemfile` with Ruby 2.0-compatible guard clauses so RuboCop-LTS no longer reports `Lint/Syntax` errors on projects targeting Ruby < 2.3.
-
-### Security
 
 ## [3.1.9] - 2026-11-17
 
@@ -166,6 +179,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Make Ruby 4 coverage explicit for the legacy ActiveRecord 5 compatibility path.
 
-[Unreleased]: https://github.com/galtzo-floss/activerecord-tablefree/compare/v3.1.9...HEAD
+[Unreleased]: https://github.com/galtzo-floss/activerecord-tablefree/compare/v3.1.10...HEAD
+[3.1.10]: https://github.com/galtzo-floss/activerecord-tablefree/compare/v3.1.9...v3.1.10
+[3.1.10t]: https://github.com/galtzo-floss/activerecord-tablefree/releases/tag/v3.1.10
 [3.1.9]: https://github.com/galtzo-floss/activerecord-tablefree/compare/8834b0725aeb45d1a1f6e5c9776e094c9cde69e1...v3.1.9
 [3.1.9t]: https://github.com/galtzo-floss/activerecord-tablefree/releases/tag/v3.1.9
