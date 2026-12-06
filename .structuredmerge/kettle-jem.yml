@@ -106,6 +106,14 @@ dependency_conflicts:
   reviewed: true
   # Review each entry and choose a supported action.
   resolve:
+# Default local test bundle (root Gemfile; separate from Appraisals/CI).
+# spec_helper requires sqlite3 (MRI) / the JDBC adapter (JRuby), and the
+# gemspec only declares activerecord, so the root bundle must evaluate the
+# ActiveRecord support stack or the locked_deps workflow cannot load specs.
+test_bundle:
+  gemfiles:
+    - gemfiles/modular/activerecord_support_modern.gemfile
+
 # This project's identifying emoji.
 # Used as the leading emoji in the README H1 heading and in the gemspec
 # summary and description. Every gem should have its own unique emoji.
