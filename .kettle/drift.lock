@@ -1,22 +1,4 @@
 {
-  "# If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.\nif: ${{ !env.ACT && steps.bundleAppraisalAttempt1.outcome == 'failure' }}": [
-    {
-      "file": ".github/workflows/heads.yml",
-      "lines": [
-        80,
-        147
-      ]
-    }
-  ],
-  "bundle install\nbundle exec appraisal ${{ matrix.appraisal }} install": [
-    {
-      "file": ".github/workflows/heads.yml",
-      "lines": [
-        84,
-        151
-      ]
-    }
-  ],
   "config: .licenserc.yaml\nmode: \"check\"": [
     {
       "file": ".github/workflows/license-eye.yml",
@@ -26,30 +8,12 @@
       ]
     }
   ],
-  "id: bundleAppraisalAttempt2\n# If bundleAppraisalAttempt1 failed, reinstall the bundle and retry; Otherwise skip.": [
-    {
-      "file": ".github/workflows/heads.yml",
-      "lines": [
-        79,
-        146
-      ]
-    }
-  ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
       "file": ".github/workflows/platforms.yml",
       "lines": [
         91,
         120
-      ]
-    }
-  ],
-  "rm -rf vendor/bundle \"$HOME/.bundle/cache\"\nbundle install": [
-    {
-      "file": ".github/workflows/heads.yml",
-      "lines": [
-        83,
-        150
       ]
     }
   ],
